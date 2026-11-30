@@ -20,6 +20,7 @@ import { checkDatabaseHealth } from "../db";
 import { registerV3 } from "../v3";
 import { installErrorReporting } from "./sentry-lite";
 import { restoreSnapshot, startPersistence, persistenceStatus } from "../persist";
+import { registerAppAdsTxt } from "./app-ads";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -131,6 +132,8 @@ export function createApp() {
       },
     ]);
   });
+  // Google AdMob app-ads.txt authorization (must return plain text, never the SPA fallback).
+  registerAppAdsTxt(app);
   // Android APK download: hosted on a CDN so app updates never need a server redeploy.
   const apkUrl = process.env.ANDROID_APK_URL || "https://bible-arena-app.vercel.app/bible-arena.apk";
   app.get(["/download", "/download/bible-arena.apk", "/app", "/android"], (_req, res) => {

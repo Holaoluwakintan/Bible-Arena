@@ -1,4 +1,4 @@
-/* Chever service worker (v3.13.12-preview).
+/* Chever service worker (v3.13.12).
  * - Opens instantly on repeat visits, even while the free server is waking up:
  *   the home page is served from the saved copy at once and refreshed in the background;
  *   duel links (/d/...) try the network for 3 s, then fall back to the last saved copy.
@@ -73,7 +73,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-const NETWORK_ONLY = /^\/(api|download|app$|android$|\.well-known|privacy|delete-account|sw\.js)/;
+const NETWORK_ONLY = /^\/(api|download|app$|android$|\.well-known|app-ads\.txt$|privacy|delete-account|sw\.js)/;
 
 function timeout(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 

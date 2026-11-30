@@ -2923,7 +2923,7 @@ async function profile() {
       <div class="xpbar" style="margin:12px 0 6px"><i style="width:${Math.round(rk.progress * 100)}%"></i></div><div class="small muted">${fmt(p.xp)} XP${rk.next ? ` · ${fmt(rk.nextXp - p.xp)} to ${rk.next}` : ""}</div></div>
     <div class="card" id="facepick">
       <div class="row between"><b>Chever Avatars</b><button class="chip" id="pfuploadbtn" type="button">${FI.camera} Upload photo</button></div>
-      <div class="small muted" style="margin-top:4px">${myProfileAvatar().avatarType === "photo" ? "Using an on-device photo in this preview. Tap any avatar below or Edit to change or remove it." : "Choose an illustrated Chever emblem or upload an opt-in photo on this device."}</div>
+      <div class="small muted" style="margin-top:4px">${myProfileAvatar().avatarType === "photo" ? "Using a private on-device photo. Tap any Chever avatar below or Edit to change or remove it." : "Choose an illustrated Chever emblem or upload an opt-in photo on this device."}</div>
       <div class="av-preset-grid" style="margin-top:10px">${(BAFace.presets || []).map((av) => `<button class="av-preset-btn ${myProfileAvatar().avatarType === "preset" && myProfileAvatar().avatarId === av.id ? "on" : ""}" data-preset="${av.id}" type="button" aria-label="${esc(av.label)}"><img src="${av.image}" alt="" loading="lazy"><span>${esc(av.label)}</span></button>`).join("")}</div>
       <details style="margin-top:12px"><summary class="small muted" style="cursor:pointer;font-weight:700">Classic lobby faces (${BAFace.ids.length})</summary>
         <div class="facegrid" style="margin-top:8px">${BAFace.ids.map((id) => `<button class="faceopt ${myFace() === id ? "on" : ""}" data-face="${id}" aria-label="Face ${Number(id.slice(5))}">${BAFace.html(id, "100%")}</button>`).join("")}</div>
@@ -3183,7 +3183,7 @@ async function openProfileAvatarModal(onSaved) {
     if (draft.avatarType === "photo") {
       return {
         cls: "photo",
-        text: "On-device preview only: your photo is center-cropped on your phone, stays privately on this device, and is not uploaded to Chever servers or shown to other players yet. You can remove it or switch to an avatar/initials anytime."
+        text: "Uploaded photos stay private on this device: your photo is center-cropped on your phone and never uploaded to Chever servers. Chever avatars appear beside your name on Leaderboards & Duels."
       };
     }
     return {
